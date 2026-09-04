@@ -1,5 +1,6 @@
 import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
+import 'package:task_manager/ui/screens/sign_up_screen.dart';
 import 'package:task_manager/ui/utility/app_colors.dart';
 import 'package:task_manager/ui/widgets/background_widget.dart';
 
@@ -11,8 +12,8 @@ class SignInScreen extends StatefulWidget {
 }
 
 class _SignInScreenState extends State<SignInScreen> {
-  final TextEditingController _emailTEcontroller = TextEditingController();
-  final TextEditingController _passwordTEcontroller = TextEditingController();
+  final TextEditingController _emailTEController = TextEditingController();
+  final TextEditingController _passwordTEController = TextEditingController();
 
   @override
   Widget build(BuildContext context) {
@@ -32,12 +33,12 @@ class _SignInScreenState extends State<SignInScreen> {
                   ),
                   const SizedBox(height: 24),
                   TextFormField(
-                    controller: _emailTEcontroller,
+                    controller: _emailTEController,
                     decoration: InputDecoration(hintText: 'Email'),
                   ),
                   const SizedBox(height: 8),
                   TextFormField(
-                    controller: _passwordTEcontroller,
+                    controller: _passwordTEController,
                     decoration: InputDecoration(hintText: 'Password'),
                   ),
                   const SizedBox(height: 16),
@@ -67,7 +68,7 @@ class _SignInScreenState extends State<SignInScreen> {
                                 text: 'Sign up',
                                 style: TextStyle(color: AppColors.themeColor),
                                 recognizer: TapGestureRecognizer()
-                                  ..onTap = () {},
+                                  ..onTap = _onTapSignUpButton,
                               ),
                             ],
                           ),
@@ -84,10 +85,17 @@ class _SignInScreenState extends State<SignInScreen> {
     );
   }
 
+  void _onTapSignUpButton() {
+    Navigator.push(
+      context,
+      MaterialPageRoute(builder: (context) => SignUpScreen()),
+    );
+  }
+
   @override
   void dispose() {
-    _emailTEcontroller.dispose();
-    _passwordTEcontroller.dispose();
+    _emailTEController.dispose();
+    _passwordTEController.dispose();
     super.dispose();
   }
 }
