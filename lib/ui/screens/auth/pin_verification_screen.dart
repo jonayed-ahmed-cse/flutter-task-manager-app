@@ -1,7 +1,8 @@
 import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
 import 'package:pin_code_fields/pin_code_fields.dart';
-import 'package:task_manager/ui/screens/sign_in_screen.dart';
+import 'package:task_manager/ui/screens/auth/reset_password_screen.dart';
+import 'package:task_manager/ui/screens/auth/sign_in_screen.dart';
 import 'package:task_manager/ui/utility/app_colors.dart';
 import 'package:task_manager/ui/widgets/background_widget.dart';
 
@@ -39,7 +40,10 @@ class _PinVerificationScreenState extends State<PinVerificationScreen> {
                   const SizedBox(height: 24),
                   _buildPinCodeTextField(),
                   const SizedBox(height: 16),
-                  ElevatedButton(onPressed: () {}, child: Text('Verify')),
+                  ElevatedButton(
+                    onPressed: _onTapVerifyOtpButton,
+                    child: Text('Verify'),
+                  ),
                   const SizedBox(height: 36),
                   _buildSignInSection(),
                 ],
@@ -101,6 +105,13 @@ class _PinVerificationScreenState extends State<PinVerificationScreen> {
       context,
       MaterialPageRoute(builder: (context) => const SignInScreen()),
       (route) => false,
+    );
+  }
+
+  void _onTapVerifyOtpButton() {
+    Navigator.push(
+      context,
+      MaterialPageRoute(builder: (context) => const ResetPasswordScreen()),
     );
   }
 
