@@ -7,7 +7,11 @@ class TaskManagerApp extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return MaterialApp(theme: lightThemeData(), home: const SplashScreen());
+    return MaterialApp(
+      debugShowCheckedModeBanner: false,
+      theme: lightThemeData(),
+      home: const SplashScreen(),
+    );
   }
 
   ThemeData lightThemeData() {
