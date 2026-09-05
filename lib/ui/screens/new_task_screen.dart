@@ -1,4 +1,7 @@
 import 'package:flutter/material.dart';
+import 'package:task_manager/ui/screens/add_new_task_screen.dart';
+import 'package:task_manager/ui/screens/profile_app_bar.dart';
+import 'package:task_manager/ui/utility/app_colors.dart';
 import 'package:task_manager/ui/widgets/task_item.dart';
 import 'package:task_manager/ui/widgets/task_summary_card.dart';
 
@@ -13,6 +16,7 @@ class _NewTaskScreenState extends State<NewTaskScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
+      appBar: profileAppBar(),
       body: Padding(
         padding: const EdgeInsets.only(top: 8, left: 8, right: 8),
         child: Column(
@@ -30,6 +34,19 @@ class _NewTaskScreenState extends State<NewTaskScreen> {
           ],
         ),
       ),
+      floatingActionButton: FloatingActionButton(
+        onPressed: _onTapAddButton,
+        backgroundColor: AppColors.themeColor,
+        foregroundColor: AppColors.white,
+        child: const Icon(Icons.add),
+      ),
+    );
+  }
+
+  void _onTapAddButton() {
+    Navigator.push(
+      context,
+      MaterialPageRoute(builder: (context) => const AddNewTaskScreen()),
     );
   }
 
