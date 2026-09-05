@@ -24,6 +24,12 @@ class TaskManagerApp extends StatelessWidget {
           fontWeight: FontWeight.bold,
           color: Colors.black,
         ),
+        titleSmall: TextStyle(
+          fontSize: 14,
+          fontWeight: FontWeight.w400,
+          color: Colors.grey,
+          letterSpacing: 0.4,
+        ),
       ),
       elevatedButtonTheme: ElevatedButtonThemeData(
         style: ElevatedButton.styleFrom(
