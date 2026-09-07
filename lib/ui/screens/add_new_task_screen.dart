@@ -24,6 +24,12 @@ class _AddNewTaskScreenState extends State<AddNewTaskScreen> {
             padding: const EdgeInsets.all(16),
             child: Column(
               children: [
+                const SizedBox(height: 40),
+                Text(
+                  'Add New Task',
+                  style: Theme.of(context).textTheme.titleLarge,
+                ),
+                const SizedBox(height: 24),
                 TextFormField(
                   controller: _titleTEController,
                   decoration: InputDecoration(hintText: 'Title'),

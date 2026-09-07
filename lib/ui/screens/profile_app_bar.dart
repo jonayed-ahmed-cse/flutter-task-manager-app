@@ -1,4 +1,6 @@
 import 'package:flutter/material.dart';
+import 'package:task_manager/ui/controllers/auth_controller.dart';
+import 'package:task_manager/ui/screens/auth/sign_in_screen.dart';
 import 'package:task_manager/ui/screens/update_profile_screen.dart';
 import 'package:task_manager/ui/utility/app_colors.dart';
 import 'package:task_manager/ui/widgets/network_cached_image.dart';
@@ -35,11 +37,11 @@ AppBar profileAppBar(context, [bool fromUpdateProfile = false]) {
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Text(
-            'Dummy Name',
-            style: TextStyle(fontSize: 16, color: Colors.white),
+            AuthController.userData?.fullName ?? '',
+            style: const TextStyle(fontSize: 16, color: Colors.white),
           ),
           Text(
-            'email@email.com',
+            AuthController.userData?.email ?? '',
             style: TextStyle(
               fontSize: 12,
               fontWeight: FontWeight.w500,
@@ -51,7 +53,14 @@ AppBar profileAppBar(context, [bool fromUpdateProfile = false]) {
     ),
     actions: [
       IconButton(
-        onPressed: () {},
+        onPressed: () async {
+          await AuthController.clearAllData();
+          Navigator.pushAndRemoveUntil(
+            context,
+            MaterialPageRoute(builder: (context) => SignInScreen()),
+            (route) => false,
+          );
+        },
         icon: Icon(Icons.logout_outlined, color: AppColors.white),
       ),
     ],
