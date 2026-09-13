@@ -89,16 +89,18 @@ class _NewTaskScreenState extends State<NewTaskScreen> {
   }
 
   Widget _buildSummarySection() {
+    final sortedList = _getSortedTaskCountList();
     return Visibility(
       visible: _getTaskCountByStatusInProgress == false,
       replacement: const CenteredProgressIndicator(),
       child: SingleChildScrollView(
         scrollDirection: Axis.horizontal,
         child: Row(
-          children: taskCountByStatusModelList.map((e) {
+          children: sortedList.map((e) {
             return TaskSummaryCard(
               title: (e.status ?? 'Unknown').toUpperCase(),
               count: e.count.toString(),
+              status: e.status ?? 'Unknown',
             );
           }).toList(),
         ),
@@ -156,5 +158,18 @@ class _NewTaskScreenState extends State<NewTaskScreen> {
     if (mounted) {
       setState(() {});
     }
+  }
+
+  List<TaskCountByStatusModel> _getSortedTaskCountList() {
+    final statusOrder = ['New', 'Completed', 'Progress', 'Cancel'];
+
+    final sortedList = [...taskCountByStatusModelList];
+    sortedList.sort((a, b) {
+      int indexA = statusOrder.indexOf(a.status ?? 'Unknown');
+      int indexB = statusOrder.indexOf(b.status ?? 'Unknown');
+      return indexA.compareTo(indexB);
+    });
+
+    return sortedList;
   }
 }

@@ -30,17 +30,20 @@ class _CancelledTaskScreenState extends State<CancelledTaskScreen> {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: profileAppBar(context),
-      body: Visibility(
-        visible: _getCancelledTaskInProgress == false,
-        replacement: const CenteredProgressIndicator(),
-        child: ListView.builder(
-          itemCount: cancelledTask.length,
-          itemBuilder: (context, index) {
-            return TaskItem(
-              taskModel: cancelledTask[index],
-              onUpdateTask: _getCancelledTasks,
-            );
-          },
+      body: RefreshIndicator(
+        onRefresh: () async => _getCancelledTasks,
+        child: Visibility(
+          visible: _getCancelledTaskInProgress == false,
+          replacement: const CenteredProgressIndicator(),
+          child: ListView.builder(
+            itemCount: cancelledTask.length,
+            itemBuilder: (context, index) {
+              return TaskItem(
+                taskModel: cancelledTask[index],
+                onUpdateTask: _getCancelledTasks,
+              );
+            },
+          ),
         ),
       ),
     );

@@ -24,7 +24,7 @@ class _TaskItemState extends State<TaskItem> {
   bool _deleteInProgress = false;
   bool _editInProgress = false;
   String dropdownValue = '';
-  List<String> statusList = ['New', 'Progress', 'Completed', 'Cancelled'];
+  List<String> statusList = ['New', 'Progress', 'Completed', 'Cancel'];
 
   @override
   void initState() {
@@ -35,8 +35,8 @@ class _TaskItemState extends State<TaskItem> {
   @override
   Widget build(BuildContext context) {
     return Card(
-      color: Colors.white,
-      elevation: 0,
+      color: _getCardColor(),
+      elevation: 3,
       child: ListTile(
         title: Text(widget.taskModel.title ?? ''),
         subtitle: Column(
@@ -44,7 +44,7 @@ class _TaskItemState extends State<TaskItem> {
           children: [
             Text(widget.taskModel.description ?? ''),
             Text(
-              'Data: ${widget.taskModel.createdAt}',
+              'Date: ${widget.taskModel.createdAt}',
               style: TextStyle(
                 color: Colors.black,
                 fontWeight: FontWeight.w600,
@@ -54,7 +54,11 @@ class _TaskItemState extends State<TaskItem> {
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
               children: [
                 Chip(
-                  label: Text(widget.taskModel.status ?? 'New'),
+                  label: Text(
+                    widget.taskModel.status ?? 'New',
+                    style: const TextStyle(color: Colors.white),
+                  ),
+                  backgroundColor: _getChipColor(),
                   shape: RoundedRectangleBorder(
                     borderRadius: BorderRadius.circular(16),
                   ),
@@ -65,26 +69,7 @@ class _TaskItemState extends State<TaskItem> {
                     Visibility(
                       visible: _editInProgress == false,
                       replacement: const CenteredProgressIndicator(),
-                      child: PopupMenuButton<String>(
-                        icon: const Icon(Icons.edit_outlined),
-                        onSelected: (String selectedValue) {
-                          dropdownValue = selectedValue;
-                          //_updateTask(dropdownValue);
-                        },
-                        itemBuilder: (BuildContext context) {
-                          return statusList.map((String value) {
-                            return PopupMenuItem<String>(
-                              value: value,
-                              child: ListTile(
-                                title: Text(value),
-                                trailing: dropdownValue == value
-                                    ? const Icon(Icons.done)
-                                    : null,
-                              ),
-                            );
-                          }).toList();
-                        },
-                      ),
+                      child: _buildEditButton(),
                     ),
 
                     Visibility(
@@ -104,6 +89,27 @@ class _TaskItemState extends State<TaskItem> {
           ],
         ),
       ),
+    );
+  }
+
+  Widget _buildEditButton() {
+    return PopupMenuButton<String>(
+      icon: const Icon(Icons.edit_outlined),
+      onSelected: (String selectedValue) {
+        dropdownValue = selectedValue;
+        _updateTask(dropdownValue);
+      },
+      itemBuilder: (BuildContext context) {
+        return statusList.map((String value) {
+          return PopupMenuItem<String>(
+            value: value,
+            child: ListTile(
+              title: Text(value),
+              trailing: dropdownValue == value ? const Icon(Icons.done) : null,
+            ),
+          );
+        }).toList();
+      },
     );
   }
 
@@ -129,6 +135,61 @@ class _TaskItemState extends State<TaskItem> {
     _deleteInProgress = false;
     if (mounted) {
       setState(() {});
+    }
+  }
+
+  Future<void> _updateTask(String status) async {
+    _editInProgress = true;
+    if (mounted) {
+      setState(() {});
+    }
+    NetworkResponse response = await NetworkCaller.getRequest(
+      Urls.updateTaskStatus(widget.taskModel.sId!, status),
+    );
+
+    if (response.isSuccess) {
+      widget.onUpdateTask();
+    } else {
+      if (mounted) {
+        showSnackBarMessage(
+          context,
+          response.errorMessage ?? 'Update task status failed! Try again',
+        );
+      }
+    }
+    _editInProgress = false;
+    if (mounted) {
+      setState(() {});
+    }
+  }
+
+  Color _getCardColor() {
+    switch (widget.taskModel.status?.toLowerCase()) {
+      case 'new':
+        return Colors.blue.shade50;
+      case 'progress':
+        return Colors.yellow.shade50;
+      case 'completed':
+        return Colors.green.shade50;
+      case 'cancel':
+        return Colors.red.shade50;
+      default:
+        return Colors.grey.shade50;
+    }
+  }
+
+  Color _getChipColor() {
+    switch (widget.taskModel.status?.toLowerCase()) {
+      case 'new':
+        return Colors.blue.shade700;
+      case 'progress':
+        return Colors.amber.shade700;
+      case 'completed':
+        return Colors.green.shade700;
+      case 'cancel':
+        return Colors.red.shade700;
+      default:
+        return Colors.grey.shade600;
     }
   }
 }

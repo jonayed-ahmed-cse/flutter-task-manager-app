@@ -30,17 +30,20 @@ class _InProgressScreenState extends State<InProgressScreen> {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: profileAppBar(context),
-      body: Visibility(
-        visible: _getProgressTaskInProgress == false,
-        replacement: const CenteredProgressIndicator(),
-        child: ListView.builder(
-          itemCount: progressTask.length,
-          itemBuilder: (context, index) {
-            return TaskItem(
-              taskModel: progressTask[index],
-              onUpdateTask: _getProgressTasks,
-            );
-          },
+      body: RefreshIndicator(
+        onRefresh: () async => _getProgressTasks,
+        child: Visibility(
+          visible: _getProgressTaskInProgress == false,
+          replacement: const CenteredProgressIndicator(),
+          child: ListView.builder(
+            itemCount: progressTask.length,
+            itemBuilder: (context, index) {
+              return TaskItem(
+                taskModel: progressTask[index],
+                onUpdateTask: _getProgressTasks,
+              );
+            },
+          ),
         ),
       ),
     );
