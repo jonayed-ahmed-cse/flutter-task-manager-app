@@ -6,6 +6,7 @@ import 'package:task_manager/data/utilities/urls.dart';
 import 'package:task_manager/ui/utility/app_colors.dart';
 import 'package:task_manager/ui/utility/app_constants.dart';
 import 'package:task_manager/ui/widgets/background_widget.dart';
+import 'package:task_manager/ui/widgets/centered_progress_indicator.dart';
 import 'package:task_manager/ui/widgets/snack_bar_message.dart';
 
 class SignUpScreen extends StatefulWidget {
@@ -130,9 +131,7 @@ class _SignUpScreenState extends State<SignUpScreen> {
                     const SizedBox(height: 16),
                     Visibility(
                       visible: _registrationInProgress == false,
-                      replacement: const Center(
-                        child: CircularProgressIndicator(),
-                      ),
+                      replacement: CenteredProgressIndicator(),
                       child: ElevatedButton(
                         onPressed: () {
                           if (_formKey.currentState!.validate()) {
@@ -180,6 +179,7 @@ class _SignUpScreenState extends State<SignUpScreen> {
       _clearTextFields();
       if (mounted) {
         showSnackBarMessage(context, 'Registration Success');
+        Navigator.pop(context);
       }
     } else {
       if (mounted) {

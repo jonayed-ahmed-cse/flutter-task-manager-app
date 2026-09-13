@@ -10,6 +10,7 @@ import 'package:task_manager/ui/screens/auth/sign_up_screen.dart';
 import 'package:task_manager/ui/screens/main_bottom_nav_screen.dart';
 import 'package:task_manager/ui/utility/app_colors.dart';
 import 'package:task_manager/ui/widgets/background_widget.dart';
+import 'package:task_manager/ui/widgets/centered_progress_indicator.dart';
 import 'package:task_manager/ui/widgets/snack_bar_message.dart';
 
 import '../../utility/app_constants.dart';
@@ -95,7 +96,7 @@ class _SignInScreenState extends State<SignInScreen> {
                     const SizedBox(height: 16),
                     Visibility(
                       visible: _signInApiInProgress == false,
-                      replacement: Center(child: CircularProgressIndicator()),
+                      replacement: CenteredProgressIndicator(),
                       child: ElevatedButton(
                         onPressed: _onTapNextButton,
                         child: Icon(Icons.arrow_circle_right_outlined),
