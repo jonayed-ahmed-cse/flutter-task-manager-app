@@ -21,6 +21,12 @@ class _InProgressScreenState extends State<InProgressScreen> {
   List<TaskModel> progressTask = [];
 
   @override
+  void initState() {
+    super.initState();
+    _getProgressTasks();
+  }
+
+  @override
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: profileAppBar(context),
@@ -57,7 +63,7 @@ class _InProgressScreenState extends State<InProgressScreen> {
       if (mounted) {
         showSnackBarMessage(
           context,
-          response.errorMessage ?? 'Get completed task failed! Try again',
+          response.errorMessage ?? 'Get in-progress task failed! Try again',
         );
       }
     }
