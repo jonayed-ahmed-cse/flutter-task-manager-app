@@ -1,6 +1,5 @@
 import 'package:flutter/material.dart';
 import 'package:task_manager/ui/screens/profile_app_bar.dart';
-import 'package:task_manager/ui/widgets/task_item.dart';
 
 class InProgressScreen extends StatefulWidget {
   const InProgressScreen({super.key});
@@ -17,7 +16,7 @@ class _InProgressScreenState extends State<InProgressScreen> {
       body: ListView.builder(
         itemCount: 5,
         itemBuilder: (context, index) {
-          return TaskItem();
+          //return TaskItem();
         },
       ),
     );
