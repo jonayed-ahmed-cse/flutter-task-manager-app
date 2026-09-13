@@ -1,9 +1,10 @@
+import 'dart:convert';
+
 import 'package:flutter/material.dart';
 import 'package:task_manager/ui/controllers/auth_controller.dart';
 import 'package:task_manager/ui/screens/auth/sign_in_screen.dart';
 import 'package:task_manager/ui/screens/update_profile_screen.dart';
 import 'package:task_manager/ui/utility/app_colors.dart';
-import 'package:task_manager/ui/widgets/network_cached_image.dart';
 
 AppBar profileAppBar(context, [bool fromUpdateProfile = false]) {
   return AppBar(
@@ -19,8 +20,13 @@ AppBar profileAppBar(context, [bool fromUpdateProfile = false]) {
         );
       },
       child: Padding(
-        padding: EdgeInsets.all(8.0),
-        child: CircleAvatar(radius: 10, child: NetworkCachedImage(url: '')),
+        padding: const EdgeInsets.all(8.0),
+        child: CircleAvatar(
+          child: ClipRRect(
+            borderRadius: BorderRadius.circular(50),
+            child: _buildProfileImage(),
+          ),
+        ),
       ),
     ),
     title: GestureDetector(
@@ -65,4 +71,22 @@ AppBar profileAppBar(context, [bool fromUpdateProfile = false]) {
       ),
     ],
   );
+}
+
+Widget _buildProfileImage() {
+  final photo = AuthController.userData?.photo;
+  if (photo == null || photo.isEmpty) {
+    return const Icon(Icons.person, color: Colors.white);
+  }
+  try {
+    return Image.memory(
+      base64Decode(photo),
+      fit: BoxFit.cover,
+      errorBuilder: (context, error, stackTrace) {
+        return const Icon(Icons.person, color: Colors.white);
+      },
+    );
+  } catch (e) {
+    return const Icon(Icons.person, color: Colors.white);
+  }
 }

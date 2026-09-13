@@ -22,6 +22,15 @@ class TaskItem extends StatefulWidget {
 
 class _TaskItemState extends State<TaskItem> {
   bool _deleteInProgress = false;
+  bool _editInProgress = false;
+  String dropdownValue = '';
+  List<String> statusList = ['New', 'Progress', 'Completed', 'Cancelled'];
+
+  @override
+  void initState() {
+    super.initState();
+    dropdownValue = widget.taskModel.status!;
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -53,10 +62,31 @@ class _TaskItemState extends State<TaskItem> {
                 ),
                 OverflowBar(
                   children: [
-                    IconButton(
-                      onPressed: () {},
-                      icon: Icon(Icons.edit_outlined),
+                    Visibility(
+                      visible: _editInProgress == false,
+                      replacement: const CenteredProgressIndicator(),
+                      child: PopupMenuButton<String>(
+                        icon: const Icon(Icons.edit_outlined),
+                        onSelected: (String selectedValue) {
+                          dropdownValue = selectedValue;
+                          //_updateTask(dropdownValue);
+                        },
+                        itemBuilder: (BuildContext context) {
+                          return statusList.map((String value) {
+                            return PopupMenuItem<String>(
+                              value: value,
+                              child: ListTile(
+                                title: Text(value),
+                                trailing: dropdownValue == value
+                                    ? const Icon(Icons.done)
+                                    : null,
+                              ),
+                            );
+                          }).toList();
+                        },
+                      ),
                     ),
+
                     Visibility(
                       visible: _deleteInProgress == false,
                       replacement: const CenteredProgressIndicator(),
@@ -91,7 +121,8 @@ class _TaskItemState extends State<TaskItem> {
       if (mounted) {
         showSnackBarMessage(
           context,
-          response.errorMessage ?? 'Get task count by status failed! Try again',
+          response.errorMessage ??
+              'Delete task count by status failed! Try again',
         );
       }
     }
