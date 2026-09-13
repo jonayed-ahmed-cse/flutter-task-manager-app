@@ -38,7 +38,10 @@ class _CompletedTaskScreenState extends State<CompletedTaskScreen> {
           child: ListView.builder(
             itemCount: completedTask.length,
             itemBuilder: (context, index) {
-              return TaskItem(taskModel: completedTask[index]);
+              return TaskItem(
+                taskModel: completedTask[index],
+                onUpdateTask: _getCompletedTasks,
+              );
             },
           ),
         ),

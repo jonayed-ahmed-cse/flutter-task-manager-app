@@ -57,7 +57,13 @@ class _NewTaskScreenState extends State<NewTaskScreen> {
                   child: ListView.builder(
                     itemCount: newTaskList.length,
                     itemBuilder: (context, index) {
-                      return TaskItem(taskModel: newTaskList[index]);
+                      return TaskItem(
+                        taskModel: newTaskList[index],
+                        onUpdateTask: () {
+                          _getNewTasks();
+                          _getTaskCountByStatus();
+                        },
+                      );
                     },
                   ),
                 ),
