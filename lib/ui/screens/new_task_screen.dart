@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:task_manager/data/models/network_response.dart';
+import 'package:task_manager/data/models/task_by_status_count_wrapper_model.dart';
+import 'package:task_manager/data/models/task_count_by_status_model.dart';
 import 'package:task_manager/data/models/task_list_wrapper_model.dart';
 import 'package:task_manager/data/models/task_model.dart';
 import 'package:task_manager/data/utilities/urls.dart';
@@ -22,11 +24,14 @@ class NewTaskScreen extends StatefulWidget {
 
 class _NewTaskScreenState extends State<NewTaskScreen> {
   bool _getNewTaskInProgress = false;
+  bool _getTaskCountByStatusInProgress = false;
   List<TaskModel> newTaskList = [];
+  List<TaskCountByStatusModel> taskCountByStatusModelList = [];
 
   @override
   void initState() {
     super.initState();
+    _getTaskCountByStatus();
     _getNewTasks();
   }
 
@@ -44,6 +49,7 @@ class _NewTaskScreenState extends State<NewTaskScreen> {
               child: RefreshIndicator(
                 onRefresh: () async {
                   _getNewTasks();
+                  _getTaskCountByStatus();
                 },
                 child: Visibility(
                   visible: _getNewTaskInProgress == false,
@@ -77,15 +83,19 @@ class _NewTaskScreenState extends State<NewTaskScreen> {
   }
 
   Widget _buildSummarySection() {
-    return SingleChildScrollView(
-      scrollDirection: Axis.horizontal,
-      child: Row(
-        children: [
-          TaskSummaryCard(title: 'New Task', count: '10'),
-          TaskSummaryCard(title: 'Completed', count: '11'),
-          TaskSummaryCard(title: 'In Progress', count: '13'),
-          TaskSummaryCard(title: 'Cancelled', count: '14'),
-        ],
+    return Visibility(
+      visible: _getTaskCountByStatusInProgress == false,
+      replacement: const CenteredProgressIndicator(),
+      child: SingleChildScrollView(
+        scrollDirection: Axis.horizontal,
+        child: Row(
+          children: taskCountByStatusModelList.map((e) {
+            return TaskSummaryCard(
+              title: (e.status ?? 'Unknown').toUpperCase(),
+              count: e.count.toString(),
+            );
+          }).toList(),
+        ),
       ),
     );
   }
@@ -110,6 +120,33 @@ class _NewTaskScreenState extends State<NewTaskScreen> {
       }
     }
     _getNewTaskInProgress = false;
+    if (mounted) {
+      setState(() {});
+    }
+  }
+
+  Future<void> _getTaskCountByStatus() async {
+    _getTaskCountByStatusInProgress = true;
+    if (mounted) {
+      setState(() {});
+    }
+    NetworkResponse response = await NetworkCaller.getRequest(
+      Urls.taskStatusCount,
+    );
+    if (response.isSuccess) {
+      TaskCountByStatusWrapperModel taskCountByStatusWrapperModel =
+          TaskCountByStatusWrapperModel.fromJson(response.responseData);
+      taskCountByStatusModelList =
+          taskCountByStatusWrapperModel.taskCountByStatusList ?? [];
+    } else {
+      if (mounted) {
+        showSnackBarMessage(
+          context,
+          response.errorMessage ?? 'Get task count by status failed! Try again',
+        );
+      }
+    }
+    _getTaskCountByStatusInProgress = false;
     if (mounted) {
       setState(() {});
     }

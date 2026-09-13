@@ -8,4 +8,5 @@ class Urls {
   static const String createTask = '$_baseUrl/createTask';
   static const String newTask = '$_baseUrl/listTaskByStatus/New';
   static const String completedTask = '$_baseUrl/listTaskByStatus/Completed';
+  static const String taskStatusCount = '$_baseUrl/taskStatusCount';
 }
