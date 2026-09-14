@@ -57,14 +57,13 @@ class _PinVerificationScreenState extends State<PinVerificationScreen> {
 
   Widget _buildPinCodeTextField() {
     return MaterialPinField(
-      length: 6,
+      length: 4,
       obscureText: true,
       blinkWhenObscuring: true,
       blinkDuration: Duration(milliseconds: 500),
       keyboardType: TextInputType.number,
       theme: MaterialPinTheme(
         obscuringCharacter: '●',
-        // Border
         borderWidth: 1.5,
         focusedBorderWidth: 2.0,
         fillColor: Colors.white,
